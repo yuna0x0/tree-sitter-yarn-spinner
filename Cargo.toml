@@ -1,7 +1,7 @@
 [package]
 name = "tree-sitter-yarn-spinner"
 description = "Tree-sitter grammar for Yarn Spinner"
-version = "0.0.7"
+version = "0.1.0"
 authors = ["yuna0x0 <yuna@yuna0x0.com>"]
 license = "MIT"
 readme = "README.md"

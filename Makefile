@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-yarn-spinner
 HOMEPAGE_URL := https://github.com/yuna0x0/tree-sitter-yarn-spinner
-VERSION := 0.0.7
+VERSION := 0.1.0
 DESCRIPTION := Tree-sitter grammar for Yarn Spinner
 
 # repository

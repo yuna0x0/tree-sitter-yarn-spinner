@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-12
+
 The node types changed in this release. Queries written for 0.0.7 need to be updated.
 
 ### Added
@@ -52,6 +54,7 @@ The node types changed in this release. Queries written for 0.0.7 need to be upd
 
 First published release.
 
-[Unreleased]: https://github.com/yuna0x0/tree-sitter-yarn-spinner/compare/v0.0.7...HEAD
+[Unreleased]: https://github.com/yuna0x0/tree-sitter-yarn-spinner/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/yuna0x0/tree-sitter-yarn-spinner/compare/v0.0.7...v0.1.0
 [0.0.7]: https://github.com/yuna0x0/tree-sitter-yarn-spinner/compare/v0.0.6...v0.0.7
 [0.0.6]: https://github.com/yuna0x0/tree-sitter-yarn-spinner/releases/tag/v0.0.6
