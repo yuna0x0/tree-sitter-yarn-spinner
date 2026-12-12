@@ -1,12 +1,89 @@
 name: Publish Package to npmjs
+
 on:
   workflow_dispatch:
   # release:
   #   types: [published]
   # push:
-  #   tags: ['v*']
+  #   tags: ["v*"]
+
+permissions:
+  contents: read
+
 jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  build_wasm:
+    name: Build Wasm binary
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: v0.27.2
+
+      - name: Build Wasm binary
+        run: tree-sitter build --wasm
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v7
+        with:
+          name: prebuilds-wasm
+          path: "*.wasm"
+          retention-days: 2
+
+  build_node:
+    name: Build Node.js binary on ${{ matrix.os }}
+    needs: check
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os:
+          [
+            ubuntu-latest,
+            ubuntu-24.04-arm,
+            windows-latest,
+            windows-11-arm,
+            macos-15-intel,
+            macos-latest,
+          ]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Build binary
+        run: pnpm exec prebuildify -t 20.19.5
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v7
+        with:
+          name: prebuilds-${{ matrix.os }}
+          path: prebuilds/**
+          retention-days: 2
+
   publish:
+    needs: [build_wasm, build_node]
     runs-on: ubuntu-latest
     environment: release
     permissions:
@@ -14,27 +91,34 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           run_install: false
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
-          cache: "pnpm"
+          node-version: 26
           registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
 
-      - name: Update npm
-        run: npm install -g npm@latest
+      - name: Download binaries
+        uses: actions/download-artifact@v8
+        with:
+          path: prebuilds
+          pattern: prebuilds-*
+          merge-multiple: true
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: Move the Wasm binary to the package root
+        run: mv -v prebuilds/*.wasm .
 
-      # https://github.com/pnpm/pnpm/issues/5894
-      # Adding --no-git-checks due to a bug in pnpm that causes it to fail when publishing from tag commit.
-      - name: Publish npm package
-        run: pnpm publish --provenance --access public --no-git-checks
+      - name: List binaries
+        run: find prebuilds -type f
+
+      # Authentication uses npm trusted publishing (OIDC), so no token is set.
+      # The version is staged, not released: a maintainer approves it on npm.
+      - name: Stage npm package
+        run: pnpm stage publish --provenance --access public
