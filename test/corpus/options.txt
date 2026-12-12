@@ -1,0 +1,874 @@
+==================
+Options
+==================
+
+title: Test
+---
+-> Yes
+-> No
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Options with bodies
+==================
+
+title: Test
+---
+-> Yes
+    Good.
+    <<set $a = true>>
+-> No
+    Oh.
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text)))
+            (set_statement
+              (variable)
+              (true))))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text)))))))))
+
+==================
+Option without a space
+==================
+
+title: Test
+---
+->Yes
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Nested options
+==================
+
+title: Test
+---
+-> Outer
+    -> Inner
+        Deep
+    -> Inner two
+-> Outer two
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (shortcut_option_statement
+              (shortcut_option
+                (line_statement
+                  (line_formatted_text
+                    (text)))
+                (block
+                  (line_statement
+                    (line_formatted_text
+                      (text)))))
+              (shortcut_option
+                (line_statement
+                  (line_formatted_text
+                    (text)))))))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Option with a condition and hashtags
+==================
+
+title: Test
+---
+-> Yes <<if $a>> #line:1
+-> Once <<once>>
+-> Expression {$a} <<once if $b>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))
+            (line_condition
+              (variable))
+            (hashtag
+              text: (hashtag_text))))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))
+            (line_condition)))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)
+              (variable))
+            (line_condition
+              (variable))))))))
+
+==================
+Blank line after an option ends the group
+==================
+
+title: Test
+---
+-> A
+
+-> B
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))))
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Blank line after a body ends the group
+==================
+
+title: Test
+---
+-> A
+    Body
+
+-> B
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text))))))
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Blank line inside a body ends the body
+==================
+
+title: Test
+---
+-> A
+    First
+
+    Second
+-> B
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text))))))
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Indented blank line inside a body
+==================
+
+title: Test
+---
+-> A
+    First
+    
+    Second
+-> B
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text)))
+            (line_statement
+              (line_formatted_text
+                (text)))))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Comment between options
+==================
+
+title: Test
+---
+-> A
+// about B
+-> B
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (comment)
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Option body with only a comment
+==================
+
+title: Test
+---
+-> A
+    // nothing yet
+-> B
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (comment)))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Dedent to a middle level
+==================
+
+title: Test
+---
+-> A
+    -> B
+        Deep
+    Middle
+End
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (shortcut_option_statement
+              (shortcut_option
+                (line_statement
+                  (line_formatted_text
+                    (text)))
+                (block
+                  (line_statement
+                    (line_formatted_text
+                      (text))))))
+            (line_statement
+              (line_formatted_text
+                (text))))))
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Dedent of two levels
+==================
+
+title: Test
+---
+-> A
+    -> B
+        Deep
+End
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (shortcut_option_statement
+              (shortcut_option
+                (line_statement
+                  (line_formatted_text
+                    (text)))
+                (block
+                  (line_statement
+                    (line_formatted_text
+                      (text)))))))))
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Deeper line without an option above
+==================
+
+title: Test
+---
+-> A
+    Body
+        Still the body
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text)))
+            (line_statement
+              (line_formatted_text
+                (text)))))))))
+
+==================
+Line between the option and its body in depth
+==================
+
+title: Test
+---
+-> A
+        Deep
+    Shallow
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text))))))
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Tabs
+==================
+
+title: Test
+---
+-> A
+	Body
+	-> B
+		Deep
+-> C
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text)))
+            (shortcut_option_statement
+              (shortcut_option
+                (line_statement
+                  (line_formatted_text
+                    (text)))
+                (block
+                  (line_statement
+                    (line_formatted_text
+                      (text))))))))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Options inside if
+==================
+
+title: Test
+---
+<<if $a>>
+    -> A
+        Body
+    -> B
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (variable)
+          (shortcut_option_statement
+            (shortcut_option
+              (line_statement
+                (line_formatted_text
+                  (text)))
+              (block
+                (line_statement
+                  (line_formatted_text
+                    (text)))))
+            (shortcut_option
+              (line_statement
+                (line_formatted_text
+                  (text))))))))))
+
+==================
+If inside an option
+==================
+
+title: Test
+---
+-> A
+    <<if $a>>
+        Yes
+    <<endif>>
+-> B
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (if_statement
+              (if_clause
+                (variable)
+                (line_statement
+                  (line_formatted_text
+                    (text)))))))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Jump inside an option
+==================
+
+title: Test
+---
+Guide: The bridge is out.
+-> Take the long way
+    <<jump Forest>>
+-> Wait here
+    Guide: Suit yourself.
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text)))
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (jump_statement
+              destination: (identifier))))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                character: (character_name)
+                (text)))))))))
+
+==================
+Option after a command on the same line
+==================
+
+title: Test
+---
+<<if $a>> -> A
+    Body
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (variable)
+          (shortcut_option_statement
+            (shortcut_option
+              (line_statement
+                (line_formatted_text
+                  (text)))
+              (block
+                (line_statement
+                  (line_formatted_text
+                    (text)))))))))))
+
+==================
+Options at the end of the file
+==================
+
+title: Test
+---
+-> A
+    Body
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text)))))))))
+
+==================
+Line group
+==================
+
+title: Test
+---
+=> One
+=> Two
+=> Three
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_group_statement
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Line group with conditions
+==================
+
+title: Test
+---
+=> One <<if $a>>
+=> Two <<once>> #tag
+=> Three <<once if $b>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_group_statement
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text))
+            (line_condition
+              (variable))))
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text))
+            (line_condition)
+            (hashtag
+              text: (hashtag_text))))
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text))
+            (line_condition
+              (variable))))))))
+
+==================
+Line group with bodies
+==================
+
+title: Test
+---
+=> One
+    After one
+=> Two
+    <<jump Start>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_group_statement
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                (text)))))
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (block
+            (jump_statement
+              destination: (identifier))))))))
+
+==================
+Line group then options
+==================
+
+title: Test
+---
+=> One
+=> Two
+-> A
+-> B
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_group_statement
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (text)))))
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (text))))))))

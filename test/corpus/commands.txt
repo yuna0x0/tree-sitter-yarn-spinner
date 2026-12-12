@@ -1,0 +1,479 @@
+==================
+Command
+==================
+
+title: Test
+---
+<<wait 5>>
+<<stop>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text))))))
+
+==================
+Command with spaces
+==================
+
+title: Test
+---
+<<  wait   5  >>
+<< stop>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text))))))
+
+==================
+Command with expressions
+==================
+
+title: Test
+---
+<<walk {$character} to {$x + 1} quickly>>
+<<{$command} now>>
+<<say {$a}{$b}>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (command_statement
+        (command_formatted_text
+          (command_text)
+          (variable)
+          (command_text)
+          (binary_expression
+            left: (variable)
+            right: (number))
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (variable)
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text)
+          (variable)
+          (variable))))))
+
+==================
+Command with hashtags
+==================
+
+title: Test
+---
+<<wait 5>> #tag #other
+Next
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (command_statement
+        (command_formatted_text
+          (command_text))
+        (hashtag
+          text: (hashtag_text))
+        (hashtag
+          text: (hashtag_text)))
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Command punctuation
+==================
+
+title: Test
+---
+<<play "sound.wav" volume=0.5 (loop) #not_a_hashtag // not a comment>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (command_statement
+        (command_formatted_text
+          (command_text))))))
+
+==================
+Commands that start like keywords
+==================
+
+title: Test
+---
+<<iffy>>
+<<if($a)>>
+<<set$a = 1>>
+<<setup>>
+<<jumpy Start>>
+<<jump{$a}>>
+<<returned>>
+<<declared $a>>
+<<enumerate>>
+<<onces>>
+<<localize>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text)
+          (variable)))
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text)))
+      (command_statement
+        (command_formatted_text
+          (command_text))))))
+
+==================
+Call is a command
+==================
+
+title: Test
+---
+<<call reset()>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (command_statement
+        (command_formatted_text
+          (command_text))))))
+
+==================
+Set
+==================
+
+title: Test
+---
+<<set $a = 1>>
+<<set $a to 2>>
+<<set $a += 1>>
+<<set $a -= 1>>
+<<set $a *= 2>>
+<<set $a /= 2>>
+<<set $a %= 2>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number)))))
+
+==================
+Set without spaces
+==================
+
+title: Test
+---
+<<set $a=1>>
+<< set $a = 1 >>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number)))))
+
+==================
+Declare
+==================
+
+title: Test
+---
+<<declare $name = "Player">>
+<<declare $gold to 0>>
+<<declare $ready = false as bool>>
+<<declare $mood = .Happy as Mood>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (declare_statement
+        (variable)
+        (string))
+      (declare_statement
+        (variable)
+        (number))
+      (declare_statement
+        (variable)
+        (false)
+        type: (identifier))
+      (declare_statement
+        (variable)
+        (type_member_reference
+          member: (identifier))
+        type: (identifier)))))
+
+==================
+Jump
+==================
+
+title: Test
+---
+<<jump Start>>
+<<jump {$destination}>>
+<<jump {"Node" + $suffix}>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (jump_statement
+        destination: (identifier))
+      (jump_statement
+        (variable))
+      (jump_statement
+        (binary_expression
+          left: (string)
+          right: (variable))))))
+
+==================
+Detour and return
+==================
+
+title: Test
+---
+<<detour Aside>>
+<<detour {$destination}>>
+<<return>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (jump_statement
+        destination: (identifier))
+      (jump_statement
+        (variable))
+      (return_statement))))
+
+==================
+Keywords as node names
+==================
+
+title: Test
+---
+<<jump if>>
+<<detour true>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (jump_statement
+        destination: (identifier))
+      (jump_statement
+        destination: (identifier)))))
+
+==================
+Enum
+==================
+
+title: Test
+---
+<<enum Food>>
+    <<case Apple>>
+    <<case Orange>>
+<<endenum>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (enum_statement
+        name: (identifier)
+        (enum_case_statement
+          name: (identifier))
+        (enum_case_statement
+          name: (identifier))))))
+
+==================
+Enum with raw values
+==================
+
+title: Test
+---
+<<enum Speed>>
+<<case Slow = 1>>
+<<case Fast to 2.5>>
+<<case Named = "named">>
+<<case Flag = true>>
+<<case Other = .Slow>>
+<<endenum>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (enum_statement
+        name: (identifier)
+        (enum_case_statement
+          name: (identifier)
+          value: (number))
+        (enum_case_statement
+          name: (identifier)
+          value: (number))
+        (enum_case_statement
+          name: (identifier)
+          value: (string))
+        (enum_case_statement
+          name: (identifier)
+          value: (true))
+        (enum_case_statement
+          name: (identifier)
+          value: (type_member_reference
+            member: (identifier)))))))
+
+==================
+Enum on one line
+==================
+
+title: Test
+---
+<<enum Door>><<case Open>><<case Closed>><<endenum>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (enum_statement
+        name: (identifier)
+        (enum_case_statement
+          name: (identifier))
+        (enum_case_statement
+          name: (identifier))))))

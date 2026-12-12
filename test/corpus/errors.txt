@@ -1,0 +1,451 @@
+==================
+Newline in a command
+:error
+==================
+
+title: Test
+---
+<<wait
+5>>
+===
+
+------------------
+
+
+
+==================
+Newline in an expression
+:error
+==================
+
+title: Test
+---
+<<set $a = 1 +
+2>>
+===
+
+------------------
+
+
+
+==================
+Hashtag at the start of a line
+:error
+==================
+
+title: Test
+---
+#tag
+===
+
+------------------
+
+
+
+==================
+Hashtag after a statement
+:error
+==================
+
+title: Test
+---
+<<set $a = 1>> #tag
+===
+
+------------------
+
+
+
+==================
+Command after a line
+:error
+==================
+
+title: Test
+---
+Hello <<wait 1>>
+===
+
+------------------
+
+
+
+==================
+Text after a hashtag
+:error
+==================
+
+title: Test
+---
+Hello #tag more
+===
+
+------------------
+
+
+
+==================
+Invalid escape
+:error
+==================
+
+title: Test
+---
+Hello \q
+===
+
+------------------
+
+
+
+==================
+Chevron in a command
+:error
+==================
+
+title: Test
+---
+<<wait a > b>>
+===
+
+------------------
+
+
+
+==================
+Empty command
+:error
+==================
+
+title: Test
+---
+<<>>
+===
+
+------------------
+
+
+
+==================
+Local is reserved
+:error
+==================
+
+title: Test
+---
+<<local $a = 1>>
+===
+
+------------------
+
+
+
+==================
+Expression keyword as a function
+:error
+==================
+
+title: Test
+---
+<<set $a = is(1)>>
+===
+
+------------------
+
+
+
+==================
+Null
+:error
+==================
+
+title: Test
+---
+<<set $a = null>>
+===
+
+------------------
+
+
+
+==================
+Trailing comma
+:error
+==================
+
+title: Test
+---
+<<set $a = f(1,)>>
+===
+
+------------------
+
+
+
+==================
+Set without a value
+:error
+==================
+
+title: Test
+---
+<<set $a>>
+===
+
+------------------
+
+
+
+==================
+Declare without a value
+:error
+==================
+
+title: Test
+---
+<<declare $a>>
+===
+
+------------------
+
+
+
+==================
+Enum without cases
+:error
+==================
+
+title: Test
+---
+<<enum Empty>>
+<<endenum>>
+===
+
+------------------
+
+
+
+==================
+Enum case with an expression
+:error
+==================
+
+title: Test
+---
+<<enum E>>
+<<case A = 1 + 1>>
+<<endenum>>
+===
+
+------------------
+
+
+
+==================
+If without endif
+:error
+==================
+
+title: Test
+---
+<<if $a>>
+Yes
+===
+
+------------------
+
+
+
+==================
+Endif without if
+:error
+==================
+
+title: Test
+---
+<<endif>>
+===
+
+------------------
+
+
+
+==================
+Elseif after else
+:error
+==================
+
+title: Test
+---
+<<if $a>>
+<<else>>
+<<elseif $b>>
+<<endif>>
+===
+
+------------------
+
+
+
+==================
+Option without text
+:error
+==================
+
+title: Test
+---
+->
+    Body
+===
+
+------------------
+
+
+
+==================
+Command as an option
+:error
+==================
+
+title: Test
+---
+-> <<jump Start>>
+===
+
+------------------
+
+
+
+==================
+Node without a body
+:error
+==================
+
+title: Start
+
+------------------
+
+
+
+==================
+Node without headers
+:error
+==================
+
+---
+Hello
+===
+
+------------------
+
+
+
+==================
+Title with spaces
+:error
+==================
+
+title: Two words
+---
+===
+
+------------------
+
+
+
+==================
+When header without an expression
+:error
+==================
+
+title: Start
+when:
+---
+===
+
+------------------
+
+
+
+==================
+Header without a delimiter
+:error
+==================
+
+title: Start
+tags
+---
+===
+
+------------------
+
+
+
+==================
+Text after the end of a node
+:error
+==================
+
+title: Start
+---
+===
+Hello
+
+------------------
+
+
+
+==================
+Escaped closing bracket at the start of a line
+:error
+==================
+
+title: Test
+---
+\]text
+===
+
+------------------
+
+
+
+==================
+Line condition without whitespace after if
+:error
+==================
+
+title: Test
+---
+Hello <<if$a>>
+===
+
+------------------
+
+
+
+==================
+Line condition with a parenthesis after if
+:error
+==================
+
+title: Test
+---
+Hello <<if($a)>>
+===
+
+------------------
+
+
+
+==================
+Once without whitespace after if
+:error
+==================
+
+title: Test
+---
+<<once if$a>>
+<<endonce>>
+===
+
+------------------

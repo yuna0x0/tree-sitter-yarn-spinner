@@ -1,0 +1,10 @@
+title: Start
+//     ^ definition.function
+---
+<<jump Shop>>
+//     ^ reference.call
+<<detour Aside>>
+//       ^ reference.call
+<<set $roll = dice(6)>>
+//            ^ reference.call
+===

@@ -1,0 +1,439 @@
+==================
+Node with a title
+==================
+
+title: Start
+---
+Hello
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Empty body
+==================
+
+title: Start
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))))
+
+==================
+Headers
+==================
+
+title: Start
+tags: one two
+position: 100,200
+colorID: 3
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (header
+      key: (identifier)
+      value: (header_value))
+    (header
+      key: (identifier)
+      value: (header_value))
+    (header
+      key: (identifier)
+      value: (header_value))))
+
+==================
+Header without a value
+==================
+
+title: Start
+tags:
+tracking: 
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (header
+      key: (identifier))
+    (header
+      key: (identifier))))
+
+==================
+Header values with punctuation
+==================
+
+title: Start
+url: a/b:c #d {e} <<f>>
+note: it's "quoted"
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (header
+      key: (identifier)
+      value: (header_value))
+    (header
+      key: (identifier)
+      value: (header_value))))
+
+==================
+Headers in any order
+==================
+
+tags: early
+when: $ready
+title: Start
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (header
+      key: (identifier)
+      value: (header_value))
+    (when_header
+      (header_when_expression
+        (variable)))
+    (title_header
+      title: (identifier))))
+
+==================
+Space around the header delimiter
+==================
+
+title : Start
+tags	:	one
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (header
+      key: (identifier)
+      value: (header_value))))
+
+==================
+Keywords as header keys and titles
+==================
+
+title: when
+if: a
+true: b
+to: c
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (header
+      key: (identifier)
+      value: (header_value))
+    (header
+      key: (identifier)
+      value: (header_value))
+    (header
+      key: (identifier)
+      value: (header_value))))
+
+==================
+Unicode identifiers
+==================
+
+title: Café_開始
+---
+<<set $größe = 1>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (number)))))
+
+==================
+When header with an expression
+==================
+
+title: Start
+when: $gold > 10 and visited("Shop")
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (when_header
+      (header_when_expression
+        (binary_expression
+          left: (binary_expression
+            left: (variable)
+            right: (number))
+          right: (function_call
+            function: (identifier)
+            (string)))))))
+
+==================
+When header with always
+==================
+
+title: Start
+when: always
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (when_header
+      (header_when_expression))))
+
+==================
+When header with once
+==================
+
+title: Start
+when: once
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (when_header
+      (header_when_expression))))
+
+==================
+When header with once if
+==================
+
+title: Start
+when: once if $ready
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (when_header
+      (header_when_expression
+        (variable)))))
+
+==================
+Several when headers
+==================
+
+title: Start
+when: $a
+when: $b
+subtitle: Variant
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (when_header
+      (header_when_expression
+        (variable)))
+    (when_header
+      (header_when_expression
+        (variable)))
+    (header
+      key: (identifier)
+      value: (header_value))))
+
+==================
+File hashtags
+==================
+
+#version:3
+# spaced
+
+#another
+title: Start
+---
+===
+
+------------------
+
+(source_file
+  (file_hashtag
+    text: (hashtag_text))
+  (file_hashtag
+    text: (hashtag_text))
+  (file_hashtag
+    text: (hashtag_text))
+  (node
+    (title_header
+      title: (identifier))))
+
+==================
+Several nodes
+==================
+
+title: One
+---
+First
+===
+
+
+title: Two
+---
+Second
+===
+title: Three
+
+---
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)))))
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)))))
+  (node
+    (title_header
+      title: (identifier))))
+
+==================
+Comments
+==================
+
+// before the node
+title: Start // after the title
+tags: a // after a value
+when: $a // after an expression
+// between headers
+---
+// in the body
+Hello // after a line
+<<wait 1>> // after a command
+===
+// after the node
+
+------------------
+
+(source_file
+  (comment)
+  (node
+    (title_header
+      title: (identifier)
+      (comment))
+    (header
+      key: (identifier)
+      value: (header_value)
+      (comment))
+    (when_header
+      (header_when_expression
+        (variable))
+      (comment))
+    (comment)
+    (comment)
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))
+        (comment))
+      (command_statement
+        (command_formatted_text
+          (command_text))))
+    (comment))
+  (comment))
+
+==================
+Body delimiters as text
+==================
+
+title: Test
+---
+--- is text here
+a === b
+-- dashes
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text))))))

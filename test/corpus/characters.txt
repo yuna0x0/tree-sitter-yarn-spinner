@@ -1,0 +1,470 @@
+==================
+Character name
+==================
+
+title: Test
+---
+Narrator: Hello
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text))))))
+
+==================
+Character name with spaces
+==================
+
+title: Test
+---
+Old man : Hello
+  The guide:Hello
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text)))
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text))))))
+
+==================
+Character name without text
+==================
+
+title: Test
+---
+Narrator:
+Narrator:   
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)))
+      (line_statement
+        (line_formatted_text
+          character: (character_name))))))
+
+==================
+Character name before an expression
+==================
+
+title: Test
+---
+Narrator: {$a} and {$b}
+Narrator:{$a}
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (variable)
+          (text)
+          (variable)))
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (variable))))))
+
+==================
+Character name before an escape
+==================
+
+title: Test
+---
+Narrator: \{braces\}
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (escape_sequence)
+          (text)
+          (escape_sequence))))))
+
+==================
+Character name before markup
+==================
+
+title: Test
+---
+Narrator: [b]Hello[/b]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier)))))))
+
+==================
+Character name with a condition and hashtags
+==================
+
+title: Test
+---
+Guide: Hello <<if $a>> #line:1
+Guide: <<once>>
+Guide: #tag
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text))
+        (line_condition
+          (variable))
+        (hashtag
+          text: (hashtag_text)))
+      (line_statement
+        (line_formatted_text
+          character: (character_name))
+        (line_condition))
+      (line_statement
+        (line_formatted_text
+          character: (character_name))
+        (hashtag
+          text: (hashtag_text))))))
+
+==================
+Character name in options and line groups
+==================
+
+title: Test
+---
+-> Player: Yes
+    Guide: Good
+=> Guide: Hm
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              character: (character_name)
+              (text)))
+          (block
+            (line_statement
+              (line_formatted_text
+                character: (character_name)
+                (text))))))
+      (line_group_statement
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              character: (character_name)
+              (text))))))))
+
+==================
+Only the first colon ends the name
+==================
+
+title: Test
+---
+Clock: It is 10:30: late
+A::B
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text)))
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text))))))
+
+==================
+Colon at the start of a line
+==================
+
+title: Test
+---
+: text
+:
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Escaped colon
+==================
+
+title: Test
+---
+Note\: this is: text
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (escape_sequence)
+          (text))))))
+
+==================
+Expression before the colon
+==================
+
+title: Test
+---
+{$name}: Hello
+The {$name}: Hello
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (variable)
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text)
+          (variable)
+          (text))))))
+
+==================
+Markup before the colon
+==================
+
+title: Test
+---
+Narrator [angry]: Hello
+[b]Narrator[/b]: Hello
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (markup
+            name: (identifier))
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier))
+          (text))))))
+
+==================
+Bracket before the colon
+==================
+
+title: Test
+---
+Narrator [: Hello
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)
+          (text))))))
+
+==================
+Name that starts like an arrow or a delimiter
+==================
+
+title: Test
+---
+- Bob: Hello
+= Bob: Hello
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text)))
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text))))))
+
+==================
+Unicode character name
+==================
+
+title: Test
+---
+小明: 你好
+Émile: Salut
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text)))
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text))))))
+
+==================
+Colon after a comment or a hashtag
+==================
+
+title: Test
+---
+Hello // note: this
+Hello #tag:more
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))
+        (comment))
+      (line_statement
+        (line_formatted_text
+          (text))
+        (hashtag
+          text: (hashtag_text))))))
+
+==================
+No colon
+==================
+
+title: Test
+---
+Just text
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))))))

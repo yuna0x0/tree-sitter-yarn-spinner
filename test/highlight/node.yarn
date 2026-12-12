@@ -1,0 +1,117 @@
+#version:3
+// <- attribute
+title: Start
+// <- keyword
+//   ^ punctuation.delimiter
+//     ^^^^^ function
+tags: intro // note
+// <- property
+//    ^^^^^ string
+//          ^^^^^^^ comment
+when: once if $gold >= 10
+// <- keyword
+//    ^^^^ keyword
+//         ^^ keyword
+//            ^^^^^ variable
+//                  ^^ operator
+//                     ^^ number
+when: always
+//    ^^^^^^ keyword
+---
+// <- punctuation.special
+Narrator: You have {$gold} gold \{really\}. #line:a1 // note
+// <- label
+//      ^ punctuation.delimiter
+//                 ^ punctuation.special
+//                  ^^^^^ variable
+//                       ^ punctuation.special
+//                              ^^ string.escape
+//                                          ^^^^^^^^ attribute
+//                                                   ^^^^^^^ comment
+Guide: [wave speed=2 mode=fast]Hi[/wave] [pause="x" /] 8 / 2 {8 / 2}
+// <- label
+//   ^ punctuation.delimiter
+//     ^ punctuation.bracket
+//      ^^^^ tag
+//           ^^^^^ property
+//                ^ operator
+//                 ^ number
+//                   ^^^^ property
+//                        ^^^^ string
+//                            ^ punctuation.bracket
+//                                ^ punctuation.delimiter
+//                                 ^^^^ tag
+//                                        ^^^^^ tag
+//                                              ^^^ string
+//                                                  ^ punctuation.delimiter
+//                                                              ^ operator
+<<declare $mood = .Happy as Mood>>
+// <- punctuation.bracket
+//^^^^^^^ keyword
+//        ^^^^^ variable
+//              ^ operator
+//                ^ punctuation.delimiter
+//                 ^^^^^ constant
+//                       ^^ keyword
+//                          ^^^^ type
+//                              ^^ punctuation.bracket
+<<set $gold to $gold + dice(6, 2) * 2>>
+//^^^ keyword
+//          ^^ keyword.operator
+//                   ^ operator
+//                     ^^^^ function
+//                         ^ punctuation.bracket
+//                          ^ number
+//                           ^ punctuation.delimiter
+<<set $done = true and not visited("Shop")>>
+//            ^^^^ constant.builtin
+//                 ^^^ keyword.operator
+//                     ^^^ keyword.operator
+//                         ^^^^^^^ function
+//                                 ^^^^^^ string
+<<enum Mood>>
+//^^^^ keyword
+//     ^^^^ type
+    <<case Happy = 1>>
+//    ^^^^ keyword
+//         ^^^^^ constant
+//               ^ operator
+//                 ^ number
+<<endenum>>
+//^^^^^^^ keyword
+<<if $mood == Mood.Happy>>
+//^^ keyword
+//            ^^^^ type
+//                 ^^^^^ constant
+    -> Buy <<once if false>>
+//  ^^ punctuation.special
+//           ^^^^ keyword
+//                ^^ keyword
+//                   ^^^^^ constant.builtin
+        <<jump Shop>>
+//        ^^^^ keyword
+//             ^^^^ function
+    => Hm.
+//  ^^ punctuation.special
+<<elseif $gold > 5>>
+//^^^^^^ keyword
+    <<wait {$time} seconds>>
+//    ^^^^^ function.macro
+//         ^ punctuation.special
+//          ^^^^^ variable
+//                ^^^^^^^^ function.macro
+<<else>>
+//^^^^ keyword
+    <<detour Aside>>
+//    ^^^^^^ keyword
+//           ^^^^^ function
+    <<return>>
+//    ^^^^^^ keyword
+<<endif>>
+//^^^^^ keyword
+<<once>>
+//^^^^ keyword
+<<endonce>>
+//^^^^^^^ keyword
+===
+// <- punctuation.special

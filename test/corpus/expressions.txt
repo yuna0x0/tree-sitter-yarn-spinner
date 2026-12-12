@@ -1,0 +1,663 @@
+==================
+Numbers
+==================
+
+title: Test
+---
+<<set $a = 1>>
+<<set $a = 12.5>>
+<<set $a = 007>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number)))))
+
+==================
+Strings
+==================
+
+title: Test
+---
+<<set $a = "text">>
+<<set $a = "">>
+<<set $a = "say \"hi\" \\ // {$b} #c">>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (string))
+      (set_statement
+        (variable)
+        (string))
+      (set_statement
+        (variable)
+        (string)))))
+
+==================
+Booleans
+==================
+
+title: Test
+---
+<<set $a = true>>
+<<set $a = false>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (true))
+      (set_statement
+        (variable)
+        (false)))))
+
+==================
+Variables
+==================
+
+title: Test
+---
+<<set $a = $b>>
+<<set $a_1 = $_b2>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (variable))
+      (set_statement
+        (variable)
+        (variable)))))
+
+==================
+Arithmetic
+==================
+
+title: Test
+---
+<<set $a = 1 + 2 - 3>>
+<<set $a = 1 * 2 / 3 % 4>>
+<<set $a = 1 + 2 * 3>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (binary_expression
+            left: (number)
+            right: (number))
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (binary_expression
+            left: (binary_expression
+              left: (number)
+              right: (number))
+            right: (number))
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (binary_expression
+            left: (number)
+            right: (number)))))))
+
+==================
+Comparison
+==================
+
+title: Test
+---
+<<set $a = 1 < 2>>
+<<set $a = 1 <= 2>>
+<<set $a = 1 > 2>>
+<<set $a = 1 >= 2>>
+<<set $a = 1 lt 2>>
+<<set $a = 1 lte 2>>
+<<set $a = 1 gt 2>>
+<<set $a = 1 gte 2>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number))))))
+
+==================
+Equality
+==================
+
+title: Test
+---
+<<set $a = 1 == 2>>
+<<set $a = 1 != 2>>
+<<set $a = 1 is 2>>
+<<set $a = 1 eq 2>>
+<<set $a = 1 neq 2>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (number))))))
+
+==================
+Logical operators
+==================
+
+title: Test
+---
+<<set $a = $b and $c>>
+<<set $a = $b && $c>>
+<<set $a = $b or $c>>
+<<set $a = $b || $c>>
+<<set $a = $b xor $c>>
+<<set $a = $b ^ $c>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (variable)
+          right: (variable)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (variable)
+          right: (variable)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (variable)
+          right: (variable)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (variable)
+          right: (variable)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (variable)
+          right: (variable)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (variable)
+          right: (variable))))))
+
+==================
+Logical operators share a precedence
+==================
+
+title: Test
+---
+<<set $a = $b or $c and $d xor $e>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (binary_expression
+            left: (binary_expression
+              left: (variable)
+              right: (variable))
+            right: (variable))
+          right: (variable))))))
+
+==================
+Precedence
+==================
+
+title: Test
+---
+<<set $a = $b and 1 + 2 * 3 == 7 or $c < 4>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (binary_expression
+            left: (variable)
+            right: (binary_expression
+              left: (binary_expression
+                left: (number)
+                right: (binary_expression
+                  left: (number)
+                  right: (number)))
+              right: (number)))
+          right: (binary_expression
+            left: (variable)
+            right: (number)))))))
+
+==================
+Unary operators
+==================
+
+title: Test
+---
+<<set $a = -1>>
+<<set $a = - $b>>
+<<set $a = not $b>>
+<<set $a = !$b>>
+<<set $a = not not $b>>
+<<set $a = -$b * 2>>
+<<set $a = 1 - -2>>
+<<set $a = not $b and $c>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (unary_expression
+          argument: (number)))
+      (set_statement
+        (variable)
+        (unary_expression
+          argument: (variable)))
+      (set_statement
+        (variable)
+        (unary_expression
+          argument: (variable)))
+      (set_statement
+        (variable)
+        (unary_expression
+          argument: (variable)))
+      (set_statement
+        (variable)
+        (unary_expression
+          argument: (unary_expression
+            argument: (variable))))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (unary_expression
+            argument: (variable))
+          right: (number)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (number)
+          right: (unary_expression
+            argument: (number))))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (unary_expression
+            argument: (variable))
+          right: (variable))))))
+
+==================
+Parentheses
+==================
+
+title: Test
+---
+<<set $a = (1 + 2) * 3>>
+<<set $a = ((1))>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (parenthesized_expression
+            (binary_expression
+              left: (number)
+              right: (number)))
+          right: (number)))
+      (set_statement
+        (variable)
+        (parenthesized_expression
+          (parenthesized_expression
+            (number)))))))
+
+==================
+Function calls
+==================
+
+title: Test
+---
+<<set $a = random()>>
+<<set $a = dice(6)>>
+<<set $a = random_range(1, 10)>>
+<<set $a = max(min(1, 2), abs(-3))>>
+<<set $a = string(1) + number("2") + bool(3)>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (function_call
+          function: (identifier)))
+      (set_statement
+        (variable)
+        (function_call
+          function: (identifier)
+          (number)))
+      (set_statement
+        (variable)
+        (function_call
+          function: (identifier)
+          (number)
+          (number)))
+      (set_statement
+        (variable)
+        (function_call
+          function: (identifier)
+          (function_call
+            function: (identifier)
+            (number)
+            (number))
+          (function_call
+            function: (identifier)
+            (unary_expression
+              argument: (number)))))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (binary_expression
+            left: (function_call
+              function: (identifier)
+              (number))
+            right: (function_call
+              function: (identifier)
+              (string)))
+          right: (function_call
+            function: (identifier)
+            (number)))))))
+
+==================
+Function call with a leading comma
+==================
+
+title: Test
+---
+<<set $a = f(, 1)>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (function_call
+          function: (identifier)
+          (number))))))
+
+==================
+Type member references
+==================
+
+title: Test
+---
+<<set $a = .Apple>>
+<<set $a = Food.Apple>>
+<<set $a = Food.Apple == .Orange>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (type_member_reference
+          member: (identifier)))
+      (set_statement
+        (variable)
+        (type_member_reference
+          type: (identifier)
+          member: (identifier)))
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (type_member_reference
+            type: (identifier)
+            member: (identifier))
+          right: (type_member_reference
+            member: (identifier)))))))
+
+==================
+Command keywords as identifiers
+==================
+
+title: Test
+---
+<<set $a = if(1) + once.set>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (function_call
+            function: (identifier)
+            (number))
+          right: (type_member_reference
+            type: (identifier)
+            member: (identifier)))))))
+
+==================
+Expression without spaces
+==================
+
+title: Test
+---
+<<set $a=1+2*$b>=3&&!$c>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (binary_expression
+          left: (binary_expression
+            left: (binary_expression
+              left: (number)
+              right: (binary_expression
+                left: (number)
+                right: (variable)))
+            right: (number))
+          right: (unary_expression
+            argument: (variable)))))))
+
+==================
+Greater than before the end of a command
+==================
+
+title: Test
+---
+<<if $a >= 1>>
+<<endif>>
+<<if $a>1>>
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (binary_expression
+            left: (variable)
+            right: (number))))
+      (if_statement
+        (if_clause
+          (binary_expression
+            left: (variable)
+            right: (number)))))))

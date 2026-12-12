@@ -1,0 +1,998 @@
+==================
+Markup
+==================
+
+title: Test
+---
+This is [b]bold[/b] text
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier))
+          (text))))))
+
+==================
+Close all
+==================
+
+title: Test
+---
+[wave][b]text[/]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (markup
+            name: (identifier))
+          (text)
+          (markup))))))
+
+==================
+Self-closing markup
+==================
+
+title: Test
+---
+Wait [pause /] here[pause/]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier)))))))
+
+==================
+Shorthand property
+==================
+
+title: Test
+---
+[wave=2]text[/wave]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier)
+            value: (number))
+          (text)
+          (markup
+            name: (identifier)))))))
+
+==================
+Properties
+==================
+
+title: Test
+---
+[shake speed=1.5 big=true small=false mode=fast label="very fast" depth=-2]text
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier)
+            (markup_property
+              name: (identifier)
+              value: (number))
+            (markup_property
+              name: (identifier)
+              value: (true))
+            (markup_property
+              name: (identifier)
+              value: (false))
+            (markup_property
+              name: (identifier)
+              value: (identifier))
+            (markup_property
+              name: (identifier)
+              value: (string))
+            (markup_property
+              name: (identifier)
+              value: (number)))
+          (text))))))
+
+==================
+Expression as a value
+==================
+
+title: Test
+---
+[select value={$gender} male="he" female="she" /] went
+[plural={$count + 1} one="apple" other="apples" /]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier)
+            (markup_property
+              name: (identifier)
+              value: (variable))
+            (markup_property
+              name: (identifier)
+              value: (string))
+            (markup_property
+              name: (identifier)
+              value: (string)))
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier)
+            value: (binary_expression
+              left: (variable)
+              right: (number))
+            (markup_property
+              name: (identifier)
+              value: (string))
+            (markup_property
+              name: (identifier)
+              value: (string))))))))
+
+==================
+Whitespace in markup
+==================
+
+title: Test
+---
+[ b ]text[ / b ] [ / ] [a = 1  b = "x" / ]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier))
+          (text)
+          (markup)
+          (text)
+          (markup
+            name: (identifier)
+            value: (number)
+            (markup_property
+              name: (identifier)
+              value: (string))))))))
+
+==================
+Adjacent markup
+==================
+
+title: Test
+---
+[a][b]{$c}[/b][/a]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (markup
+            name: (identifier))
+          (variable)
+          (markup
+            name: (identifier))
+          (markup
+            name: (identifier)))))))
+
+==================
+Markup around an expression
+==================
+
+title: Test
+---
+{$a} [b] {$b} [/b] {$c}
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (variable)
+          (text)
+          (markup
+            name: (identifier))
+          (text)
+          (variable)
+          (text)
+          (markup
+            name: (identifier))
+          (text)
+          (variable))))))
+
+==================
+Keywords as marker names
+==================
+
+title: Test
+---
+[if]text[/if] [as to=is not=and]
+[true=true false=false]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier)
+            (markup_property
+              name: (identifier)
+              value: (identifier))
+            (markup_property
+              name: (identifier)
+              value: (identifier)))))
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier)
+            value: (true)
+            (markup_property
+              name: (identifier)
+              value: (false))))))))
+
+==================
+Unicode marker name
+==================
+
+title: Test
+---
+[波浪 強度=2]文字[/波浪]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier)
+            (markup_property
+              name: (identifier)
+              value: (number)))
+          (text)
+          (markup
+            name: (identifier)))))))
+
+==================
+Brackets in a string
+==================
+
+title: Test
+---
+[a="x]y" b="[c]"]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier)
+            value: (string)
+            (markup_property
+              name: (identifier)
+              value: (string))))))))
+
+==================
+Nomarkup
+==================
+
+title: Test
+---
+[nomarkup]raw [b] text [/b][/nomarkup] and [b]bold[/b]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier)))))))
+
+==================
+Nomarkup with spaces
+==================
+
+title: Test
+---
+[ nomarkup ]raw [b][ / nomarkup ][b]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (text)
+          (text)
+          (text)
+          (markup
+            name: (identifier))
+          (markup
+            name: (identifier)))))))
+
+==================
+Nomarkup without an end
+==================
+
+title: Test
+---
+[nomarkup]raw [b] text
+[b]bold[/b]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (text)
+          (text)
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier)))))))
+
+==================
+Nomarkup with properties
+==================
+
+title: Test
+---
+[nomarkup a=1][b][nomarkup /][b]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier)
+            (markup_property
+              name: (identifier)
+              value: (number)))
+          (markup
+            name: (identifier))
+          (markup
+            name: (identifier))
+          (markup
+            name: (identifier)))))))
+
+==================
+Markup in options and line groups
+==================
+
+title: Test
+---
+-> [b]Yes[/b]
+    [i]Good[/i]
+=> [wave]Hm[/wave]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (shortcut_option_statement
+        (shortcut_option
+          (line_statement
+            (line_formatted_text
+              (markup
+                name: (identifier))
+              (text)
+              (markup
+                name: (identifier))))
+          (block
+            (line_statement
+              (line_formatted_text
+                (markup
+                  name: (identifier))
+                (text)
+                (markup
+                  name: (identifier)))))))
+      (line_group_statement
+        (line_group_item
+          (line_statement
+            (line_formatted_text
+              (markup
+                name: (identifier))
+              (text)
+              (markup
+                name: (identifier)))))))))
+
+==================
+Markup with a condition and hashtags
+==================
+
+title: Test
+---
+[b]Hello[/b] <<if $a>> #tag
+[b]#tag
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier))
+          (text)
+          (markup
+            name: (identifier)))
+        (line_condition
+          (variable))
+        (hashtag
+          text: (hashtag_text)))
+      (line_statement
+        (line_formatted_text
+          (markup
+            name: (identifier)))
+        (hashtag
+          text: (hashtag_text))))))
+
+==================
+Bracket that does not start markup
+==================
+
+title: Test
+---
+array[0] and [ alone and [a b] and ]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text))))))
+
+==================
+Bracket at the end of a line
+==================
+
+title: Test
+---
+text [
+[
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Marker name that starts with a digit or an underscore
+==================
+
+title: Test
+---
+[1] [_a] [9lives]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text))))))
+
+==================
+Invalid property
+==================
+
+title: Test
+---
+[a b] [a =] [a b=] [a=1 b] [a==1] [a /b]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text))))))
+
+==================
+Invalid number
+==================
+
+title: Test
+---
+[a=1.] [a=-] [a=1.2.3] [a=.5]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text))))))
+
+==================
+Invalid close
+==================
+
+title: Test
+---
+[/a b] [/a=1] [//] [/ /]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)
+          (text)
+          (text)
+          (text))
+        (comment)))))
+
+==================
+Escaped brackets
+==================
+
+title: Test
+---
+\[b\]text\[/b\]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (escape_sequence)
+          (text)
+          (escape_sequence)
+          (text)
+          (escape_sequence)
+          (text)
+          (escape_sequence))))))
+
+==================
+Hashtag inside brackets
+==================
+
+title: Test
+---
+[color=#ff0000]text
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text))
+        (hashtag
+          text: (hashtag_text))))))
+
+==================
+Comment inside brackets
+==================
+
+title: Test
+---
+[link url="http://example.com"]text
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text))
+        (comment)))))
+
+==================
+Command inside brackets
+==================
+
+title: Test
+---
+[a <<if $b>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text))
+        (line_condition
+          (variable))))))
+
+==================
+Expression inside a string value
+==================
+
+title: Test
+---
+[a="x{$y}z"]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)
+          (variable)
+          (text))))))
+
+==================
+Expression as a marker name
+==================
+
+title: Test
+---
+[{$a}]text[/{$a}]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (variable)
+          (text)
+          (text)
+          (text)
+          (variable)
+          (text))))))
+
+==================
+Escape inside brackets
+==================
+
+title: Test
+---
+[a="\#"]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)
+          (escape_sequence)
+          (text))))))
+
+==================
+Brackets in a command
+==================
+
+title: Test
+---
+<<wait [b] [/b]>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (command_statement
+        (command_formatted_text
+          (command_text))))))
+
+==================
+Brackets in a hashtag
+==================
+
+title: Test
+---
+text #[b]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))
+        (hashtag
+          text: (hashtag_text))))))
+
+==================
+Invalid expression as a value
+:error
+==================
+
+title: Test
+---
+[a={$b +}]
+===
+
+------------------
+
+
+
+==================
+Unclosed expression as a value
+:error
+==================
+
+title: Test
+---
+[a={$b]
+===
+
+------------------
+
+
+
+==================
+Invalid value
+==================
+
+title: Test
+---
+[a=x_y] [a=$b] [a=(1)] [a='x'] [a="x]
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text)
+          (text))))))

@@ -1,0 +1,484 @@
+==================
+Line
+==================
+
+title: Test
+---
+Hello, world!
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Line with a character name
+==================
+
+title: Test
+---
+Narrator: It was a dark and stormy night.
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name)
+          (text))))))
+
+==================
+Indented lines
+==================
+
+title: Test
+---
+    Indented
+	Tabbed
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Punctuation in text
+==================
+
+title: Test
+---
+a < b > c } d / e - f = g
+- starts with a dash
+= starts with an equals sign
+> starts with a chevron
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text))))))
+
+==================
+Escapes
+==================
+
+title: Test
+---
+\{braces\} \<\<chevrons\>\> \#hash \\ \/
+\[b\]not markup\[/b\]
+\: starts with an escape
+Escaped\: colon
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (escape_sequence)
+          (text)
+          (escape_sequence)
+          (text)
+          (escape_sequence)
+          (escape_sequence)
+          (text)
+          (escape_sequence)
+          (escape_sequence)
+          (text)
+          (escape_sequence)
+          (text)
+          (escape_sequence)
+          (text)
+          (escape_sequence)))
+      (line_statement
+        (line_formatted_text
+          (escape_sequence)
+          (text)
+          (escape_sequence)
+          (text)
+          (escape_sequence)
+          (text)
+          (escape_sequence)))
+      (line_statement
+        (line_formatted_text
+          (escape_sequence)
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text)
+          (escape_sequence)
+          (text))))))
+
+==================
+Expression in a line
+==================
+
+title: Test
+---
+You have {$gold} gold.
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)
+          (variable)
+          (text))))))
+
+==================
+Expressions at the start and the end
+==================
+
+title: Test
+---
+{$name} says {1 + 1}
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (variable)
+          (text)
+          (binary_expression
+            left: (number)
+            right: (number)))))))
+
+==================
+Adjacent expressions
+==================
+
+title: Test
+---
+{$a}{$b} {$c}
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (variable)
+          (variable)
+          (text)
+          (variable))))))
+
+==================
+Only an expression
+==================
+
+title: Test
+---
+{$a}
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (variable))))))
+
+==================
+Hashtags
+==================
+
+title: Test
+---
+Hello #line:a1b2c3
+Hello #one #two   #three
+Hello#attached
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))
+        (hashtag
+          text: (hashtag_text)))
+      (line_statement
+        (line_formatted_text
+          (text))
+        (hashtag
+          text: (hashtag_text))
+        (hashtag
+          text: (hashtag_text))
+        (hashtag
+          text: (hashtag_text)))
+      (line_statement
+        (line_formatted_text
+          (text))
+        (hashtag
+          text: (hashtag_text))))))
+
+==================
+Hashtag text
+==================
+
+title: Test
+---
+Hello #a:b/c-d.e{f}>g
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))
+        (hashtag
+          text: (hashtag_text))))))
+
+==================
+Line condition
+==================
+
+title: Test
+---
+Maybe <<if $a>>
+Maybe <<if $a and $b>> #tag
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))
+        (line_condition
+          (variable)))
+      (line_statement
+        (line_formatted_text
+          (text))
+        (line_condition
+          (binary_expression
+            left: (variable)
+            right: (variable)))
+        (hashtag
+          text: (hashtag_text))))))
+
+==================
+Line once condition
+==================
+
+title: Test
+---
+Maybe <<once>>
+Maybe <<once if $a>> #tag
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text))
+        (line_condition))
+      (line_statement
+        (line_formatted_text
+          (text))
+        (line_condition
+          (variable))
+        (hashtag
+          text: (hashtag_text))))))
+
+==================
+Trailing whitespace
+==================
+
+title: Test
+---
+Hello   
+Hello   // comment
+Hello   #tag  
+Hello {$a}   
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text))
+        (comment))
+      (line_statement
+        (line_formatted_text
+          (text))
+        (hashtag
+          text: (hashtag_text)))
+      (line_statement
+        (line_formatted_text
+          (text)
+          (variable))))))
+
+==================
+Comment after two slashes
+==================
+
+title: Test
+---
+See http://example.com for more
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          character: (character_name))
+        (comment)))))
+
+==================
+Statements on one line
+==================
+
+title: Test
+---
+<<set $a = 1>><<set $b = 2>> Hello <<if $a>>
+<<if $a>> Yes <<once>>
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (set_statement
+        (variable)
+        (number))
+      (set_statement
+        (variable)
+        (number))
+      (line_statement
+        (line_formatted_text
+          (text))
+        (line_condition
+          (variable)))
+      (if_statement
+        (if_clause
+          (variable)
+          (line_statement
+            (line_formatted_text
+              (text))
+            (line_condition)))))))
+
+==================
+Blank lines
+==================
+
+title: Test
+---
+
+One
+
+
+    
+Two
+
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (line_statement
+        (line_formatted_text
+          (text)))
+      (line_statement
+        (line_formatted_text
+          (text))))))

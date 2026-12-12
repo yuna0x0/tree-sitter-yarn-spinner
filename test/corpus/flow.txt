@@ -1,0 +1,381 @@
+==================
+If
+==================
+
+title: Test
+---
+<<if $a>>
+    Yes
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (variable)
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+If and else
+==================
+
+title: Test
+---
+<<if $a>>
+    Yes
+<<else>>
+    No
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (variable)
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (else_clause
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+If, elseif and else
+==================
+
+title: Test
+---
+<<if $a == 1>>
+    One
+<<elseif $a == 2>>
+    Two
+<<elseif $a == 3>>
+    Three
+<<else>>
+    Many
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (binary_expression
+            left: (variable)
+            right: (number))
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (else_if_clause
+          (binary_expression
+            left: (variable)
+            right: (number))
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (else_if_clause
+          (binary_expression
+            left: (variable)
+            right: (number))
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (else_clause
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Empty clauses
+==================
+
+title: Test
+---
+<<if $a>>
+<<elseif $b>>
+<<else>>
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (variable))
+        (else_if_clause
+          (variable))
+        (else_clause)))))
+
+==================
+Nested if
+==================
+
+title: Test
+---
+<<if $a>>
+    <<if $b>>
+        Both
+    <<else>>
+        <<set $c = 1>>
+    <<endif>>
+    After
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (variable)
+          (if_statement
+            (if_clause
+              (variable)
+              (line_statement
+                (line_formatted_text
+                  (text))))
+            (else_clause
+              (set_statement
+                (variable)
+                (number))))
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+If with statements of every kind
+==================
+
+title: Test
+---
+<<if $a>>
+    Line
+    <<wait 1>>
+    <<set $b = 1>>
+    <<declare $c = 1>>
+    <<jump Start>>
+    <<return>>
+    -> Option
+    => Item
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (variable)
+          (line_statement
+            (line_formatted_text
+              (text)))
+          (command_statement
+            (command_formatted_text
+              (command_text)))
+          (set_statement
+            (variable)
+            (number))
+          (declare_statement
+            (variable)
+            (number))
+          (jump_statement
+            destination: (identifier))
+          (return_statement)
+          (shortcut_option_statement
+            (shortcut_option
+              (line_statement
+                (line_formatted_text
+                  (text)))))
+          (line_group_statement
+            (line_group_item
+              (line_statement
+                (line_formatted_text
+                  (text))))))))))
+
+==================
+If on one line
+==================
+
+title: Test
+---
+<<if $a>> Yes
+<<endif>>
+<<if $a>><<set $b = 1>><<else>><<set $b = 2>><<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (variable)
+          (line_statement
+            (line_formatted_text
+              (text)))))
+      (if_statement
+        (if_clause
+          (variable)
+          (set_statement
+            (variable)
+            (number)))
+        (else_clause
+          (set_statement
+            (variable)
+            (number)))))))
+
+==================
+Once
+==================
+
+title: Test
+---
+<<once>>
+    First time
+<<endonce>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (once_statement
+        (once_primary_clause
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Once with a condition
+==================
+
+title: Test
+---
+<<once if $a>>
+    First time
+<<endonce>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (once_statement
+        (once_primary_clause
+          (variable)
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Once and else
+==================
+
+title: Test
+---
+<<once>>
+    First time
+<<else>>
+    Every other time
+<<endonce>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (once_statement
+        (once_primary_clause
+          (line_statement
+            (line_formatted_text
+              (text))))
+        (once_alternate_clause
+          (line_statement
+            (line_formatted_text
+              (text))))))))
+
+==================
+Once inside if
+==================
+
+title: Test
+---
+<<if $a>>
+<<once>>
+A
+<<else>>
+B
+<<endonce>>
+<<else>>
+C
+<<endif>>
+===
+
+------------------
+
+(source_file
+  (node
+    (title_header
+      title: (identifier))
+    (body
+      (if_statement
+        (if_clause
+          (variable)
+          (once_statement
+            (once_primary_clause
+              (line_statement
+                (line_formatted_text
+                  (text))))
+            (once_alternate_clause
+              (line_statement
+                (line_formatted_text
+                  (text))))))
+        (else_clause
+          (line_statement
+            (line_formatted_text
+              (text))))))))
