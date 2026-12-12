@@ -49,6 +49,7 @@ zig-pkg/
 *.tar.gz
 *.tgz
 *.zip
+*.jar
 
 .DS_Store
 .cache/

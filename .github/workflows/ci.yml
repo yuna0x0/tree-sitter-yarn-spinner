@@ -10,6 +10,7 @@ on:
       - queries/**
       - bindings/**
       - binding.gyp
+      - pom.xml
       - tree-sitter.json
       - .github/workflows/ci.yml
   pull_request:
@@ -20,6 +21,7 @@ on:
       - queries/**
       - bindings/**
       - binding.gyp
+      - pom.xml
       - tree-sitter.json
       - .github/workflows/ci.yml
   workflow_call:
@@ -56,3 +58,4 @@ jobs:
           test-python: true
           test-go: true
           test-swift: ${{ runner.os == 'macOS' }}
+          test-java: ${{ runner.os == 'Linux' }}

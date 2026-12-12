@@ -32,7 +32,7 @@
   "bindings": {
     "c": true,
     "go": true,
-    "java": false,
+    "java": true,
     "node": true,
     "python": true,
     "rust": true,

@@ -69,7 +69,7 @@ Python:
 uv add tree-sitter-yarn-spinner
 ```
 
-C, Go, Swift and Zig bindings are in `bindings/`.
+C, Go, Java, Swift and Zig bindings are in `bindings/`.
 
 ## Development
 

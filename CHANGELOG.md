@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- A Java binding.
+
 ## [0.1.0] - 2026-12-12
 
 The node types changed in this release. Queries written for 0.0.7 need to be updated.
