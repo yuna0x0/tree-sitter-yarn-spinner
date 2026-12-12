@@ -6,7 +6,11 @@
       "camelcase": "YarnSpinner",
       "title": "Yarn Spinner",
       "scope": "source.yarnspinner",
-      "file-types": ["yarn"],
+      "file-types": [
+        "yarn"
+      ],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm",
       "injection-regex": "^yarn_spinner$",
       "class-name": "TreeSitterYarnSpinner"
     }
@@ -28,6 +32,7 @@
   "bindings": {
     "c": true,
     "go": true,
+    "java": false,
     "node": true,
     "python": true,
     "rust": true,

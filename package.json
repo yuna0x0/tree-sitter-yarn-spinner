@@ -2,7 +2,11 @@
   "name": "tree-sitter-yarn-spinner",
   "version": "0.0.7",
   "description": "Tree-sitter grammar for Yarn Spinner",
-  "repository": "https://github.com/yuna0x0/tree-sitter-yarn-spinner",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuna0x0/tree-sitter-yarn-spinner.git"
+  },
   "license": "MIT",
   "author": {
     "name": "yuna0x0",
@@ -14,7 +18,7 @@
     "incremental",
     "parsing",
     "tree-sitter",
-    "yarn_spinner"
+    "yarn-spinner"
   ],
   "files": [
     "grammar.js",
@@ -27,15 +31,16 @@
     "*.wasm"
   ],
   "dependencies": {
-    "node-addon-api": "^8.3.1",
+    "node-addon-api": "^8.9.2",
     "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
     "prebuildify": "^6.0.1",
-    "tree-sitter-cli": "^0.25.8"
+    "tree-sitter": "^0.25.1",
+    "tree-sitter-cli": "^0.27.2"
   },
   "peerDependencies": {
-    "tree-sitter": "^0.22.4"
+    "tree-sitter": "^0.25.0"
   },
   "peerDependenciesMeta": {
     "tree-sitter": {
@@ -48,5 +53,5 @@
     "start": "tree-sitter playground",
     "test": "node --test bindings/node/*_test.js"
   },
-  "packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748"
+  "packageManager": "pnpm@12.29.0"
 }
