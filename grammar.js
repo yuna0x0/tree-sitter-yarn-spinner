@@ -7,471 +7,432 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-module.exports = grammar({
+// IDENTIFIER_HEAD and IDENTIFIER_CHARACTER from YarnSpinnerLexer.g4. U+FEFF is
+// left out so that a byte order mark is not lexed as part of an identifier.
+const ID_HEAD =
+  "a-zA-Z_" +
+  "\\u00A8\\u00AA\\u00AD\\u00AF\\u00B2-\\u00B5\\u00B7-\\u00BA" +
+  "\\u00BC-\\u00BE\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u00FF" +
+  "\\u0100-\\u02FF\\u0370-\\u167F\\u1681-\\u180D\\u180F-\\u1DBF" +
+  "\\u1E00-\\u1FFF" +
+  "\\u200B-\\u200D\\u202A-\\u202E\\u203F-\\u2040\\u2054\\u2060-\\u206F" +
+  "\\u2070-\\u20CF\\u2100-\\u218F\\u2460-\\u24FF\\u2776-\\u2793" +
+  "\\u2C00-\\u2DFF\\u2E80-\\u2FFF" +
+  "\\u3004-\\u3007\\u3021-\\u302F\\u3031-\\u303F\\u3040-\\uD7FF" +
+  "\\uF900-\\uFD3D\\uFD40-\\uFDCF\\uFDF0-\\uFE1F\\uFE30-\\uFE44" +
+  "\\uFE47-\\uFEFE\\uFF00-\\uFFFD" +
+  "\\u{10000}-\\u{1FFFD}\\u{20000}-\\u{2FFFD}\\u{30000}-\\u{3FFFD}" +
+  "\\u{40000}-\\u{4FFFD}\\u{50000}-\\u{5FFFD}\\u{60000}-\\u{6FFFD}" +
+  "\\u{70000}-\\u{7FFFD}\\u{80000}-\\u{8FFFD}\\u{90000}-\\u{9FFFD}" +
+  "\\u{A0000}-\\u{AFFFD}\\u{B0000}-\\u{BFFFD}\\u{C0000}-\\u{CFFFD}" +
+  "\\u{D0000}-\\u{DFFFD}\\u{E0000}-\\u{EFFFD}";
+const ID_TAIL =
+  ID_HEAD + "0-9\\u0300-\\u036F\\u1DC0-\\u1DFF\\u20D0-\\u20FF\\uFE20-\\uFE2F";
+const ID = `[${ID_HEAD}][${ID_TAIL}]*`;
+
+// Words that ExpressionMode lexes as something other than an identifier.
+const EXPRESSION_KEYWORDS = [
+  "true",
+  "false",
+  "to",
+  "lte",
+  "gte",
+  "is",
+  "eq",
+  "lt",
+  "gt",
+  "neq",
+  "and",
+  "or",
+  "xor",
+  "not",
+  "as",
+];
+
+const PREC = {
+  logical: 1,
+  equality: 2,
+  comparison: 3,
+  additive: 4,
+  multiplicative: 5,
+  unary: 6,
+};
+
+export default grammar({
   name: "yarn_spinner",
 
-  conflicts: ($) => [
-    [$.shortcut_option_statement],
-    [$.line_group_statement],
-    [$.if_clause],
-    [$.else_if_clause],
-    [$.else_clause],
-    [$.shortcut_option],
-    [$.line_group_item],
-    [$.once_clause],
-    [$.once_alternate_clause],
+  externals: ($) => [
+    $._newline,
+    $._line_break,
+    $._indent,
+    $._dedent,
+    $._blank_line_following_option,
+    "---",
+    "===",
+    "->",
+    "=>",
+    $._text_start,
+    $._text,
+    $._command_text_start,
+    $._command_text,
+    $.header_value,
+    $.character_name,
+    $._text_after_name,
+    "[",
+    $._keyword_end,
+    $._error_sentinel,
   ],
 
-  externals: ($) => [$.indent, $.dedent, $.blank_line_following_option],
-
-  extras: ($) => [/\s/, $.comment],
+  extras: ($) => [/[ \t\uFEFF]/, $._line_break, $.comment],
 
   word: ($) => $.identifier,
 
+  supertypes: ($) => [$.statement, $.expression],
+
+  // Identifiers outside of expressions are lexed in modes without keywords.
+  reserved: {
+    expression: (_) => EXPRESSION_KEYWORDS,
+    none: (_) => [],
+  },
+
+  // A "<<" after the statements of a clause either starts another statement
+  // or ends the clause, which is only known from the keyword that follows it.
+  conflicts: ($) => [
+    [$.if_clause],
+    [$.else_if_clause],
+    [$.else_clause],
+    [$.once_primary_clause],
+    [$.once_alternate_clause],
+  ],
+
   rules: {
-    source_file: ($) => seq(repeat($.file_hashtag), repeat1($.node)),
+    source_file: ($) => seq(repeat($.file_hashtag), repeat($.node)),
 
-    comment: (_) => token(seq("//", /[^\r\n]*/)),
+    file_hashtag: ($) => seq("#", field("text", $.hashtag_text)),
 
-    // File-global hashtags at top of file (before any node)
-    file_hashtag: ($) =>
-      seq($.hashtag_marker, field("text", $.hashtag_text), $.newline),
-
-    // Node
     node: ($) =>
       seq(
         repeat1(choice($.title_header, $.when_header, $.header)),
-        field("body_start", alias("---", $.body_start)),
-        repeat($.statement),
-        field("body_end", alias("===", $.body_end)),
+        "---",
+        optional($.body),
+        "===",
       ),
 
-    // Headers
     title_header: ($) =>
-      seq(
-        $.title_kw,
-        $.header_delimiter,
-        field("title", $.rest_of_line),
-        $.newline,
-      ),
+      seq("title", ":", field("title", $._name), $._newline),
 
     when_header: ($) =>
-      seq(
-        $.when_kw,
-        $.header_delimiter,
-        field("expr", $.header_when_expression),
-        $.newline,
-      ),
+      seq("when", ":", $.header_when_expression, $._newline),
 
     header_when_expression: ($) =>
       choice(
         $.expression,
-        $.always_kw,
-        seq($.once_kw, optional(seq($.if_kw, $.expression))),
+        "always",
+        seq("once", optional(seq("if", $.expression))),
       ),
 
     header: ($) =>
       seq(
-        field("key", $.identifier),
-        $.header_delimiter,
-        optional(field("value", $.rest_of_line)),
-        $.newline,
+        field("key", $._name),
+        ":",
+        optional(field("value", $.header_value)),
+        $._newline,
       ),
 
-    header_delimiter: (_) =>
-      token(seq(optional(/[ \t]+/), ":", optional(/[ \t]+/))),
-    rest_of_line: (_) => token(/[^\r\n]+/),
+    body: ($) => repeat1($.statement),
 
-    // Statements
     statement: ($) =>
       choice(
         $.line_statement,
-        $.shortcut_option_statement,
-        $.line_group_statement,
         $.if_statement,
         $.set_statement,
-        $.call_statement,
+        $.shortcut_option_statement,
+        $.command_statement,
         $.declare_statement,
         $.enum_statement,
         $.jump_statement,
         $.return_statement,
+        $.line_group_statement,
         $.once_statement,
-        $.command_statement,
-        seq($.indent, repeat($.statement), $.dedent),
+        $.block,
       ),
 
-    // Line: text/expressions, optional hashtags, newline
+    block: ($) => seq($._indent, repeat($.statement), $._dedent),
+
     line_statement: ($) =>
       seq(
         $.line_formatted_text,
         optional($.line_condition),
         repeat($.hashtag),
-        $.newline,
+        $._newline,
       ),
 
-    // inline text with embedded expressions
+    // The name of a character and the markup are not in the ANTLR grammar,
+    // which has them as text. They follow LineParser.cs.
     line_formatted_text: ($) =>
-      repeat1(
-        choice($.text, seq($.expression_start, $.expression, $.expression_end)),
-      ),
-
-    // Simple condition forms on a line like <<if expr>> or <<once ...>>
-    line_condition: ($) =>
       choice(
-        seq($.command_start, $.if_kw, $.expression, $.command_end),
         seq(
-          $.command_start,
-          $.once_kw,
-          optional(seq($.if_kw, $.expression)),
-          $.command_end,
+          field("character", $.character_name),
+          ":",
+          optional(
+            seq(
+              choice(alias($._text_after_name, $.text), $._line_item),
+              repeat(choice(alias($._text, $.text), $._line_item)),
+            ),
+          ),
+        ),
+        seq(
+          choice(
+            alias($._text_start, $.text),
+            alias($._escape_sequence_start, $.escape_sequence),
+            $._interpolation,
+            $.markup,
+          ),
+          repeat(choice(alias($._text, $.text), $._line_item)),
         ),
       ),
 
-    // If statements
+    _line_item: ($) => choice($.escape_sequence, $._interpolation, $.markup),
+
+    markup: ($) =>
+      seq(
+        "[",
+        choice(
+          seq("/", optional(field("name", $._name))),
+          seq(
+            field("name", $._name),
+            optional(seq("=", field("value", $._markup_value))),
+            repeat($.markup_property),
+            optional("/"),
+          ),
+        ),
+        "]",
+      ),
+
+    markup_property: ($) =>
+      seq(field("name", $._name), "=", field("value", $._markup_value)),
+
+    _markup_value: ($) =>
+      choice(
+        $.number,
+        alias($._negative_number, $.number),
+        $.true,
+        $.false,
+        $.string,
+        $._name,
+        $._interpolation,
+      ),
+
+    _negative_number: (_) => /-[0-9]+(\.[0-9]+)?/,
+
+    escape_sequence: (_) => token(seq("\\", /[\\<>{}#\/\[\]:]/)),
+
+    // BodyMode has no rule for "\]", so a line cannot start with it.
+    _escape_sequence_start: (_) => token(seq("\\", /[\\<>{}#\/\[:]/)),
+
+    _interpolation: ($) => seq("{", $.expression, "}"),
+
+    hashtag: ($) => seq("#", field("text", $.hashtag_text)),
+
+    // An "if" that does not start a statement. IsEndOfCommandKeyword wants
+    // whitespace or ">" after it, which the scanner checks for the keyword
+    // that starts a statement.
+    _if: ($) => seq("if", $._keyword_end),
+
+    hashtag_text: (_) => token(prec(1, /[^ \t\r\n#$<]+/)),
+
+    line_condition: ($) =>
+      choice(
+        seq("<<", $._if, $.expression, ">>"),
+        seq("<<", "once", optional(seq($._if, $.expression)), ">>"),
+      ),
+
     if_statement: ($) =>
       seq(
         $.if_clause,
         repeat($.else_if_clause),
         optional($.else_clause),
-        $.command_start,
-        $.endif_kw,
-        $.command_end,
+        "<<",
+        "endif",
+        ">>",
       ),
 
     if_clause: ($) =>
-      seq(
-        $.command_start,
-        $.if_kw,
-        $.expression,
-        $.command_end,
-        repeat($.statement),
-      ),
+      seq("<<", "if", $.expression, ">>", repeat($.statement)),
 
     else_if_clause: ($) =>
+      seq("<<", "elseif", $.expression, ">>", repeat($.statement)),
+
+    else_clause: ($) => seq("<<", "else", ">>", repeat($.statement)),
+
+    set_statement: ($) =>
       seq(
-        $.command_start,
-        $.elseif_kw,
+        "<<",
+        "set",
+        $.variable,
+        field("operator", choice("=", "to", "+=", "-=", "*=", "/=", "%=")),
         $.expression,
-        $.command_end,
-        repeat($.statement),
+        ">>",
       ),
 
-    else_clause: ($) =>
-      seq($.command_start, $.else_kw, $.command_end, repeat($.statement)),
-
-    // Once statements
-    once_statement: ($) =>
+    command_statement: ($) =>
       seq(
-        $.once_clause,
-        optional($.once_alternate_clause),
-        $.command_start,
-        $.endonce_kw,
-        $.command_end,
+        "<<",
+        $.command_formatted_text,
+        ">>",
+        optional(seq(repeat1($.hashtag), $._newline)),
       ),
 
-    once_clause: ($) =>
+    command_formatted_text: ($) =>
       seq(
-        $.command_start,
-        $.once_kw,
-        optional(seq($.if_kw, $.expression)),
-        $.command_end,
-        repeat($.statement),
+        choice(alias($._command_text_start, $.command_text), $._interpolation),
+        repeat(choice(alias($._command_text, $.command_text), $._interpolation)),
       ),
 
-    once_alternate_clause: ($) =>
-      seq($.command_start, $.else_kw, $.command_end, repeat($.statement)),
+    shortcut_option_statement: ($) =>
+      prec.right(
+        seq(
+          repeat1($.shortcut_option),
+          optional($._blank_line_following_option),
+        ),
+      ),
 
-    // Enum statements
+    shortcut_option: ($) =>
+      prec.right(seq("->", $.line_statement, optional($.block))),
+
+    line_group_statement: ($) =>
+      prec.right(
+        seq(
+          repeat1($.line_group_item),
+          optional($._blank_line_following_option),
+        ),
+      ),
+
+    line_group_item: ($) =>
+      prec.right(seq("=>", $.line_statement, optional($.block))),
+
+    declare_statement: ($) =>
+      seq(
+        "<<",
+        "declare",
+        $.variable,
+        choice("=", "to"),
+        $.expression,
+        optional(seq("as", field("type", $.identifier))),
+        ">>",
+      ),
+
     enum_statement: ($) =>
       seq(
-        $.command_start,
-        $.enum_kw,
-        field("name", $.identifier),
-        $.command_end,
+        "<<",
+        "enum",
+        field("name", $._name),
+        ">>",
         repeat1($.enum_case_statement),
-        $.command_start,
-        $.endenum_kw,
-        $.command_end,
+        "<<",
+        "endenum",
+        ">>",
       ),
 
     enum_case_statement: ($) =>
       seq(
-        optional($.indent),
-        $.command_start,
-        $.case_kw,
+        optional($._indent),
+        "<<",
+        "case",
         field("name", $.identifier),
         optional(
-          seq(
-            field("operator", choice("=", "to")),
-            field("value", $.expression),
-          ),
+          seq(field("operator", choice("=", "to")), field("value", $._value)),
         ),
-        $.command_end,
-        optional($.dedent),
+        ">>",
+        optional($._dedent),
       ),
 
-    // Set statement
-    set_statement: ($) =>
-      seq(
-        $.command_start,
-        $.set_kw,
-        $.variable,
-        field("operator", choice("=", "to", "+=", "-=", "*=", "/=", "%=")),
-        $.expression,
-        $.command_end,
-        $.newline,
-      ),
-
-    // Call statement
-    call_statement: ($) =>
-      seq(
-        $.command_start,
-        $.call_kw,
-        $.function_call,
-        $.command_end,
-        $.newline,
-      ),
-
-    // Declare statement
-    declare_statement: ($) =>
-      seq(
-        $.command_start,
-        $.declare_kw,
-        $.variable,
-        choice("=", "to"),
-        $.expression,
-        optional(seq($.as_kw, field("type", $.identifier))),
-        $.command_end,
-        $.newline,
-      ),
-
-    // Jump statements
     jump_statement: ($) =>
-      choice(
-        seq(
-          $.command_start,
-          $.jump_kw,
-          field("destination", $.identifier),
-          $.command_end,
-          $.newline,
-        ),
-        seq(
-          $.command_start,
-          $.jump_kw,
-          $.expression_start,
-          $.expression,
-          $.expression_end,
-          $.command_end,
-          $.newline,
-        ),
-        seq(
-          $.command_start,
-          $.detour_kw,
-          field("destination", $.identifier),
-          $.command_end,
-          $.newline,
-        ),
-        seq(
-          $.command_start,
-          $.detour_kw,
-          $.expression_start,
-          $.expression,
-          $.expression_end,
-          $.command_end,
-          $.newline,
-        ),
-      ),
-
-    // Return statement
-    return_statement: ($) =>
-      seq($.command_start, $.return_kw, $.command_end, $.newline),
-
-    // Hashtag
-    hashtag: ($) => seq($.hashtag_marker, field("text", $.hashtag_text)),
-    hashtag_marker: (_) => token("#"),
-    hashtag_text: (_) => token(/[^\s#<>{}\r\n][^#<>{}\r\n]*/),
-
-    // Commands - generic commands that don't match specific patterns
-    command_statement: ($) =>
-      prec(
-        -1,
-        seq(
-          $.command_start,
-          repeat1(
-            choice(
-              $.command_text,
-              seq($.expression_start, $.expression, $.expression_end),
-            ),
-          ),
-          $.command_end,
-          repeat($.hashtag),
-          $.newline,
-        ),
-      ),
-
-    // Generic command text - matches anything except >> and { and keywords
-    command_text: (_) => token(prec(-1, /[^>{\r\n]+/)),
-
-    // Shortcut options group
-    shortcut_option_statement: ($) =>
       seq(
-        repeat($.shortcut_option),
-        $.shortcut_option,
-        optional($.blank_line_following_option),
+        "<<",
+        choice("jump", "detour"),
+        choice(field("destination", $._name), $._interpolation),
+        ">>",
       ),
 
-    shortcut_option: ($) =>
+    return_statement: (_) => seq("<<", "return", ">>"),
+
+    once_statement: ($) =>
       seq(
-        $.shortcut_arrow,
-        $.line_statement,
-        optional(seq($.indent, repeat($.statement), $.dedent)),
+        $.once_primary_clause,
+        optional($.once_alternate_clause),
+        "<<",
+        "endonce",
+        ">>",
       ),
 
-    // Line group
-    line_group_statement: ($) =>
+    once_primary_clause: ($) =>
       seq(
-        repeat($.line_group_item),
-        $.line_group_item,
-        optional($.blank_line_following_option),
+        "<<",
+        "once",
+        optional(seq($._if, $.expression)),
+        ">>",
+        repeat($.statement),
       ),
 
-    line_group_item: ($) =>
-      seq(
-        $.line_group_arrow,
-        $.line_statement,
-        optional(seq($.indent, repeat($.statement), $.dedent)),
-      ),
+    once_alternate_clause: ($) =>
+      seq("<<", "else", ">>", repeat($.statement)),
 
-    // Newline token (named for clarity)
-    newline: (_) => token(seq(optional("\r"), "\n")),
-
-    // Text chunks for a line: any chars stopping at control markers
-    text: (_) => token(/[^#<>{}\r\n\\]+/),
-
-    // Command delimiters
-    command_start: (_) => token("<<"),
-    command_end: (_) => token(">>"),
-
-    // Shortcut and line group arrows
-    shortcut_arrow: (_) => token("->"),
-    line_group_arrow: (_) => token("=>"),
-
-    // Expression delimiters
-    expression_start: (_) => token("{"),
-    expression_end: (_) => token("}"),
-
-    // Keywords - using token with regex to ensure they are recognized as separate tokens
-    title_kw: (_) => token("title"),
-    when_kw: (_) => token("when"),
-    always_kw: (_) => token("always"),
-    once_kw: (_) => token("once"),
-    if_kw: (_) => token("if"),
-    elseif_kw: (_) => token("elseif"),
-    else_kw: (_) => token("else"),
-    endif_kw: (_) => token("endif"),
-    endonce_kw: (_) => token("endonce"),
-    enum_kw: (_) => token("enum"),
-    endenum_kw: (_) => token("endenum"),
-    case_kw: (_) => token("case"),
-    set_kw: (_) => token("set"),
-    call_kw: (_) => token("call"),
-    declare_kw: (_) => token("declare"),
-    jump_kw: (_) => token("jump"),
-    detour_kw: (_) => token("detour"),
-    return_kw: (_) => token("return"),
-    as_kw: (_) => token("as"),
-    not_kw: (_) => token("not"),
-    and_kw: (_) => token("and"),
-    or_kw: (_) => token("or"),
-    xor_kw: (_) => token("xor"),
-    lte_kw: (_) => token("lte"),
-    gte_kw: (_) => token("gte"),
-    lt_kw: (_) => token("lt"),
-    gt_kw: (_) => token("gt"),
-    is_kw: (_) => token("is"),
-    eq_kw: (_) => token("eq"),
-    neq_kw: (_) => token("neq"),
-    true_kw: (_) => token("true"),
-    false_kw: (_) => token("false"),
-    null_kw: (_) => token("null"),
-
-    // Expression language
     expression: ($) =>
       choice(
-        $.paren_expression,
-        $.binary_expression,
+        $.parenthesized_expression,
         $.unary_expression,
-        $.function_call,
-        $.member_expression,
+        $.binary_expression,
         $.number,
-        $.string,
+        $.true,
+        $.false,
         $.variable,
-        $.identifier,
-        $.true_kw,
-        $.false_kw,
-        $.null_kw,
+        $.string,
+        $.function_call,
+        $.type_member_reference,
       ),
 
-    paren_expression: ($) => seq("(", $.expression, ")"),
+    _value: ($) =>
+      choice(
+        $.number,
+        $.true,
+        $.false,
+        $.variable,
+        $.string,
+        $.function_call,
+        $.type_member_reference,
+      ),
+
+    parenthesized_expression: ($) => seq("(", $.expression, ")"),
 
     unary_expression: ($) =>
       prec.right(
-        7,
-        seq(field("operator", choice("-", "!", $.not_kw)), $.expression),
+        PREC.unary,
+        seq(
+          field("operator", choice("-", "!", "not")),
+          field("argument", $.expression),
+        ),
       ),
 
-    // Binary operators with precedence and associativity
     binary_expression: ($) =>
       choice(
-        prec.left(
-          6,
-          seq(
-            $.expression,
-            field("operator", choice("*", "/", "%")),
-            $.expression,
-          ),
-        ),
-        prec.left(
-          5,
-          seq($.expression, field("operator", choice("+", "-")), $.expression),
-        ),
-        prec.left(
-          4,
-          seq(
-            $.expression,
-            field(
-              "operator",
-              choice(
-                "<=",
-                ">=",
-                "<",
-                ">",
-                $.lte_kw,
-                $.gte_kw,
-                $.lt_kw,
-                $.gt_kw,
-              ),
+        ...[
+          [PREC.multiplicative, choice("*", "/", "%")],
+          [PREC.additive, choice("+", "-")],
+          [
+            PREC.comparison,
+            choice("<=", ">=", "<", ">", "lte", "gte", "lt", "gt"),
+          ],
+          [PREC.equality, choice("==", "!=", "is", "eq", "neq")],
+          [PREC.logical, choice("and", "&&", "or", "||", "xor", "^")],
+        ].map(([precedence, operator]) =>
+          prec.left(
+            precedence,
+            seq(
+              field("left", $.expression),
+              field("operator", operator),
+              field("right", $.expression),
             ),
-            $.expression,
-          ),
-        ),
-        prec.left(
-          3,
-          seq(
-            $.expression,
-            field("operator", choice("==", "!=", $.is_kw, $.eq_kw, $.neq_kw)),
-            $.expression,
-          ),
-        ),
-        prec.left(
-          2,
-          seq(
-            $.expression,
-            field(
-              "operator",
-              choice($.and_kw, "&&", $.or_kw, "||", $.xor_kw, "^"),
-            ),
-            $.expression,
           ),
         ),
       ),
@@ -480,26 +441,33 @@ module.exports = grammar({
       seq(
         field("function", $.identifier),
         "(",
-        optional(seq($.expression, repeat(seq(",", $.expression)))),
+        optional($.expression),
+        repeat(seq(",", $.expression)),
         ")",
       ),
 
-    member_expression: ($) =>
+    type_member_reference: ($) =>
       seq(
         optional(field("type", $.identifier)),
         ".",
         field("member", $.identifier),
       ),
 
-    // Literals and identifiers
-    number: (_) => token(choice(/[0-9]+/, /[0-9]+\.[0-9]+/)),
+    number: (_) => /[0-9]+(\.[0-9]+)?/,
 
-    // double-quoted string with simple escapes
+    true: (_) => "true",
+
+    false: (_) => "false",
+
     string: (_) =>
-      token(seq('"', repeat(choice(/[^"\\\r\n]/, /\\"/, /\\\\/)), '"')),
+      token(seq('"', repeat(choice(/[^"\\\r\n]/, /\\["\\]/)), '"')),
 
-    variable: ($) => seq("$", $.identifier),
+    variable: (_) => new RustRegex(`\\$${ID}`),
 
-    identifier: (_) => token(/[A-Za-z_][A-Za-z0-9_]*/),
+    identifier: (_) => new RustRegex(ID),
+
+    _name: ($) => reserved("none", $.identifier),
+
+    comment: (_) => token(seq("//", /[^\r\n]*/)),
   },
 });
